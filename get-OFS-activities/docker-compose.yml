@@ -1,21 +1,23 @@
-version: '3.9'
-
 services:
 
-  postgres:
-    image: postgres:15
-    container_name: group_management_container
-    restart: always
+  mysql:
+    container_name: 'get_ofs_activities_mysql'
+    restart: 'always'
+    image: 'mysql:latest'
     environment:
-      POSTGRES_USER: georgia
-      POSTGRES_PASSWORD: Gr0upM@nagementAv!$
-      POSTGRES_DB: group_management
+      - 'MYSQL_DATABASE=get-ofs-activities-mysql'
+      - 'MYSQL_USER=myuser'
+      - 'MYSQL_PASSWORD=secret'
+#      - 'MYSQL_ROOT_PASSWORD=rootP'
     ports:
-      - "5433:5432"  # Host port 5433 mapped to container port 5432
+      - '3307:3306'  # Host port 3307 mapped to container port 3306
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - './mysql_db:/var/lib/mysql'
 
 volumes:
-  postgres_data:
-    name: postgres_data
+  mysql_db:
+    name: 'mysql_data'
+    external: true
+
+
 
